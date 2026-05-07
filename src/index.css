@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;800&display=swap');
+
+@theme {
+  --font-epilogue: "Epilogue", sans-serif;
+  
+  --color-pine: #003629;
+  --color-pine-light: #1b4d3e;
+  --color-cream: #fcf9f4;
+  --color-beige: #EBE3D5;
+  --color-beige-dark: #d7c3b0;
+  --color-oxide: #A63D40;
+  --color-coal: #1c1c19;
+  --color-dust: #707974;
+
+  --rounded-brutal: 0.25rem;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-coal font-epilogue antialiased overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .brutal-shadow {
+    box-shadow: 4px 4px 0px 0px var(--color-pine);
+  }
+  
+  .brutal-shadow-beige {
+    box-shadow: 4px 4px 0px 0px var(--color-beige-dark);
+  }
+
+  .brutal-btn-hover {
+    @apply transition-all duration-75;
+  }
+  
+  .brutal-btn-hover:hover {
+    @apply translate-x-[2px] translate-y-[2px];
+    box-shadow: 2px 2px 0px 0px var(--color-pine);
+  }
+
+  .brutal-btn-hover:active {
+    @apply translate-x-[4px] translate-y-[4px];
+    box-shadow: 0px 0px 0px 0px transparent;
+  }
+
+  .film-grain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
